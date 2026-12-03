@@ -31,3 +31,35 @@ cp .env.example .env
 1. Создать файл [.env](#env) и заполнить его
 2. Выполнить команду ``` docker compose up --build train  ``` для сборки и запуска (или ``` docker compose up train``` для повторного запуска)
 3. Файл модели появится по пути `/artifacts/model.pkl`
+
+Пункт 5 (Docker API):
+Для реализации этого пункта я перенес файлы первого образа в папку /train и создал новую /app
+0. Создать файл [.env](#env) и заполнить его (если вы не сделали это раньше)
+1. Выполнить команду ``` docker compose up --build  ``` для сборки и запуска обоих контейнеров
+2. Файл модели появится по пути `/artifacts/model.pkl`
+3. API станет доступен по адрему http://127.0.0.1:8023/. Ручка для предсказания цены - http://127.0.0.1:8023/predict. Документация по ней - http://127.0.0.1:8023/docs
+
+Для обращения к нему можно воспользоваться, например, этим запросом (либо в соседнем терминале, либо в постмане):
+```curl
+curl --location 'http://127.0.0.1:8023/predict' \
+--header 'Content-Type: application/json' \
+--data '{
+    "latitude": 0,
+    "longitude": 0,
+    "accommodates": 2,
+    "bathrooms": 1,
+    "bedrooms": 1,
+    "beds": 3,
+    "minimum_nights": 1,
+    "neighbourhood_cleansed": "Havering",
+    "property_type": "Entire home",
+    "room_type": "Private room"
+
+}'
+```
+В ответе будет что-то вроде:
+```json
+{
+    "price": 82.59548077857272
+}
+```

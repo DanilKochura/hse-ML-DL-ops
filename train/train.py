@@ -18,7 +18,8 @@ KEY_ID = os.environ.get("KEY_ID")
 
 S3_BUCKET = "mlops26-course-bucket"
 S3_KEY = "prepared/train.csv"
-LOCAL_PATH = Path("data/train.csv")
+LOCAL_PATH = Path("../data/train.csv")
+LOCAL_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 s3 = boto3.client(
     "s3",
@@ -61,7 +62,7 @@ pipeline.fit(X_train, y_train)
 y_pred = pipeline.predict(X_test)
 print(f"MAE на тесте: {mean_absolute_error(y_test, y_pred):.2f}")
 
-model_path = Path("/artifacts/model.pkl")
+model_path = Path("../artifacts/model.pkl")
 model_path.parent.mkdir(parents=True, exist_ok=True)
 with model_path.open("wb") as file:
     pickle.dump(pipeline, file)
