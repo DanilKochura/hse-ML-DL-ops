@@ -3,10 +3,11 @@ LABEL authors="danilkocura"
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY train/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY train.py .
+COPY train/train.py .
 COPY stuff/s3_functions.py ./stuff/s3_functions.py
+
 
 CMD ["python", "train.py"]

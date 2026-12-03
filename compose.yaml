@@ -1,7 +1,27 @@
 services:
   train:
-    build: .
+    build:
+      context: .
+      dockerfile: train/Dockerfile
     env_file:
       - .env
     volumes:
       - ./artifacts:/artifacts
+  api:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    environment:
+      MODEL_PATH: /artifacts/model.pkl
+    volumes:
+      - ./artifacts:/artifacts
+    ports:
+      - "127.0.0.1:8023:8000"
+    depends_on:
+      train:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)" ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
