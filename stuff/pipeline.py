@@ -29,7 +29,7 @@ def prepare_data(df):
     return X, y
 
 
-def build_pipeline(n_estimators=200, min_samples_leaf=8, random_state=42):
+def build_pipeline(n_estimators=200, min_samples_leaf=1, random_state=42):
     preprocessor = ColumnTransformer([
         ("num", SimpleImputer(strategy="median"), NUM_FEATURES),
         ("cat", OneHotEncoder(handle_unknown="ignore"), CAT_FEATURES),

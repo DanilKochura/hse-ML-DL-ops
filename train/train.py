@@ -20,8 +20,8 @@ KEY_ID = os.environ.get("KEY_ID")
 
 
 S3_BUCKET = "mlops26-course-bucket"
-S3_KEY = "prepared/train.csv"
-LOCAL_PATH = Path("../data/train.csv")
+S3_KEY = "prepared/listings.csv"
+LOCAL_PATH = Path("../data/listings.csv")
 LOCAL_PATH.parent.mkdir(parents=True, exist_ok=True)
 MODEL_PATH = Path("/artifacts/model.pkl")
 MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
