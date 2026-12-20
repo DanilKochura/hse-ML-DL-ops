@@ -7,7 +7,6 @@ COPY train/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY train/train.py .
-COPY stuff/s3_functions.py ./stuff/s3_functions.py
-
+COPY stuff/ ./stuff/
 
 CMD ["python", "train.py"]
